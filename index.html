@@ -165,14 +165,14 @@
   <footer>
     <p>© 2026 Your Full Name • Built with HTML, CSS & JavaScript</p>
   </footer>
-
+    <p>© 2026 Tadese Demilew • Built with HTML, CSS & JavaScript</p>
   <script>
     function sendMail(e) {
       e.preventDefault();
       const name = document.getElementById('cName').value;
       const email = document.getElementById('cEmail').value;
       const msg = document.getElementById('cMsg').value;
-      const myEmail = "yourname@gmail.com"; // Replace with your real email
+      const myEmail = "tadessedemilew0@gmail.com"; // Replace with your real email
       window.location.href = `mailto:${myEmail}?subject=Portfolio Message from ${encodeURIComponent(name)}&body=${encodeURIComponent("From: " + name + " (" + email + ")\n\n" + msg)}`;
     }
   </script>
