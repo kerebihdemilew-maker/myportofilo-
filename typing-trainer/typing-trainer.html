@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Office Data Entry Speed & Accuracy Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>⌨️ Data Entry Speed & Accuracy Trainer</h1>
+    <p class="subtitle">Practice high-speed encoding of names, IDs, and phone numbers</p>
+
+    <!-- Live Metrics -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span id="wpmDisplay">0</span>
+        <small>Words / Min (WPM)</small>
+      </div>
+      <div class="stat-card">
+        <span id="kphDisplay">0</span>
+        <small>Keystrokes / Hour</small>
+      </div>
+      <div class="stat-card">
+        <span id="accDisplay">100%</span>
+        <small>Accuracy</small>
+      </div>
+      <div class="stat-card">
+        <span id="timerDisplay">60s</span>
+        <small>Time Left</small>
+      </div>
+    </div>
+
+    <!-- Practice Area -->
+    <div class="card">
+      <div class="top-controls">
+        <select id="modeSelect" onchange="resetTest()">
+          <option value="mixed">Mixed Office Records (Name + ID + Phone)</option>
+          <option value="numbers">Numeric & ID Codes Only</option>
+          <option value="names">Ethiopian Names & Cities</option>
+        </select>
+        <button onclick="resetTest()">🔄 New Record</button>
+      </div>
+
+      <div class="target-box" id="targetDisplay"></div>
+
+      <input
+        type="text"
+        id="typingInput"
+        placeholder="Click here and start typing the record above..."
+        autocomplete="off"
+        oninput="handleTyping()"
+      />
+      <p class="hint">Press <strong>Enter</strong> when you finish a line to load the next record immediately.</p>
+    </div>
+
+    <!-- Session History -->
+    <div class="card">
+      <div class="top-controls">
+        <h3>📊 Completed Records (<span id="completedCount">0</span>)</h3>
+        <button class="btn-clear" onclick="clearHistory()">Clear History</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>WPM</th>
+            <th>KPH</th>
+            <th>Accuracy</th>
+          </tr>
+        </thead>
+        <tbody id="historyTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

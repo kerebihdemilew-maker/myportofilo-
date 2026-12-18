@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional CV Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Editor -->
+    <div class="editor-sidebar no-print">
+      <div class="top-bar">
+        <h2>✨ CV Designer</h2>
+        <div class="btn-group">
+          <button type="button" class="btn-reset" onclick="resetCV()">Reset</button>
+          <button type="button" class="btn-save" onclick="window.print()">🖨️ Save PDF</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <label>1. Choose Accent Color</label>
+        <div class="color-dots">
+          <button type="button" class="dot" style="background:#2563eb" onclick="setTheme('#0f172a','#2563eb','#eff6ff')" title="Blue"></button>
+          <button type="button" class="dot" style="background:#059669" onclick="setTheme('#064e3b','#059669','#ecfdf5')" title="Emerald"></button>
+          <button type="button" class="dot" style="background:#7c3aed" onclick="setTheme('#2e1065','#7c3aed','#f5f3ff')" title="Purple"></button>
+          <button type="button" class="dot" style="background:#dc2626" onclick="setTheme('#450a0a','#dc2626','#fef2f2')" title="Crimson"></button>
+          <button type="button" class="dot" style="background:#0f172a" onclick="setTheme('#0f172a','#334155','#f1f5f9')" title="Slate"></button>
+        </div>
+
+        <label>2. Profile Photo</label>
+        <div class="photo-btns">
+          <label class="file-upload-btn">
+            📁 Upload Photo
+            <input type="file" id="inFile" accept="image/*" onchange="handleFileUpload(event)" hidden>
+          </label>
+          <button type="button" class="btn-reset" onclick="toggleCamera()">📷 Camera</button>
+          <button type="button" class="btn-reset" onclick="removePhoto()">✖</button>
+        </div>
+
+        <div id="camBox" class="cam-box" style="display:none;">
+          <video id="camVideo" autoplay playsinline></video>
+          <button type="button" class="btn-save" onclick="takeSnapshot()">Capture Photo</button>
+          <canvas id="camCanvas" style="display:none;"></canvas>
+        </div>
+      </div>
+
+      <div class="section-title">Personal Details</div>
+      <div class="row-2">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="inName" oninput="updatePreview()">
+        </div>
+        <div class="input-group">
+          <label>Job Title</label>
+          <input type="text" id="inRole" oninput="updatePreview()">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="input-group">
+          <label>Phone</label>
+          <input type="text" id="inPhone" oninput="updatePreview()">
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="text" id="inEmail" oninput="updatePreview()">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="input-group">
+          <label>Location</label>
+          <input type="text" id="inLoc" oninput="updatePreview()">
+        </div>
+        <div class="input-group">
+          <label>Portfolio / GitHub</label>
+          <input type="text" id="inWeb" oninput="updatePreview()">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Profile Summary</label>
+        <textarea id="inSummary" rows="3" oninput="updatePreview()"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Work Experience (Role | Company | Years | Bullet 1; Bullet 2)</label>
+        <textarea id="inExp" rows="4" oninput="updatePreview()"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Projects (Project | Tech Stack | Highlight 1; Highlight 2)</label>
+        <textarea id="inProj" rows="4" oninput="updatePreview()"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Skills (Skill:Percentage, e.g. JavaScript:85)</label>
+        <input type="text" id="inSkills" oninput="updatePreview()">
+      </div>
+
+      <div class="input-group">
+        <label>Education (Degree | Institution | Year)</label>
+        <textarea id="inEdu" rows="2" oninput="updatePreview()"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Languages (comma separated)</label>
+        <input type="text" id="inLang" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <!-- Right Preview -->
+    <div class="preview-area">
+      <div class="cv-document">
+        <header class="cv-header">
+          <div class="photo-circle">
+            <img id="outImg" src="" alt="Profile">
+            <span id="outInitials" class="initials-text">TD</span>
+          </div>
+          <div class="header-text">
+            <h1 id="outName">Tadesse Demilew</h1>
+            <p id="outRole" class="header-role">Computer Science Student & Data Specialist</p>
+            <div id="outContacts" class="contact-bar"></div>
+          </div>
+        </header>
+
+        <div class="cv-body">
+          <aside class="sidebar-col">
+            <div>
+              <h3 class="block-heading">Core Skills</h3>
+              <div id="outSkills"></div>
+            </div>
+            <div>
+              <h3 class="block-heading">Education</h3>
+              <div id="outEdu"></div>
+            </div>
+            <div>
+              <h3 class="block-heading">Languages</h3>
+              <div id="outLang"></div>
+            </div>
+          </aside>
+
+          <main class="main-col">
+            <div>
+              <h3 class="block-heading">Profile Summary</h3>
+              <p id="outSummary" class="summary-box"></p>
+            </div>
+            <div>
+              <h3 class="block-heading">Work Experience</h3>
+              <div id="outExp"></div>
+            </div>
+            <div>
+              <h3 class="block-heading">Portfolio Projects</h3>
+              <div id="outProj"></div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

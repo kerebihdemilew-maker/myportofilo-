@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Repair Shop Ticket Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container no-print">
+    <h1>📱 Mobile Repair Shop Tracker</h1>
+    <p class="subtitle">Log repairs, update ticket status & print customer receipts</p>
+
+    <!-- Summary Stats -->
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span id="totalTickets">0</span>
+        <small>Total Tickets</small>
+      </div>
+      <div class="stat-box">
+        <span id="pendingTickets">0</span>
+        <small>Pending / Active</small>
+      </div>
+      <div class="stat-box">
+        <span id="totalRevenue">0 ETB</span>
+        <small>Completed Revenue</small>
+      </div>
+    </div>
+
+    <!-- Log New Repair Ticket -->
+    <div class="card">
+      <h3>1. New Repair Ticket</h3>
+      <div class="form-grid">
+        <input type="text" id="customerName" placeholder="Customer Name">
+        <input type="text" id="customerPhone" placeholder="Phone Number (e.g., 09...)">
+        <input type="text" id="deviceModel" placeholder="Phone Model (e.g., Galaxy A06)">
+        <select id="issueType">
+          <option value="Hardware">Hardware Repair (Screen, Battery, Port)</option>
+          <option value="Software">Software Repair (Flashing, Unlock, FRP)</option>
+        </select>
+        <input type="text" id="problemDesc" placeholder="Problem Description">
+        <input type="number" id="repairCost" placeholder="Estimated Cost (ETB)">
+      </div>
+      <button class="primary-btn" onclick="addTicket()">+ Create Repair Ticket</button>
+    </div>
+
+    <!-- Filter & Ticket Table -->
+    <div class="card">
+      <div class="table-header">
+        <h3>2. Repair Queue</h3>
+        <select id="statusFilter" onchange="renderTickets()">
+          <option value="All">Show All Tickets</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Device & Issue</th>
+              <th>Cost</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ticketTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Receipt Section (Visible Only When Printing) -->
+  <div id="printReceipt" class="print-only"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudVault File Storage</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; padding: 20px; }
+    .container { max-width: 900px; margin: auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: #fff; padding: 18px 24px; border-radius: 10px; margin-bottom: 20px; }
+    .top-bar h1 { font-size: 20px; }
+    .back-link { color: #93c5fd; text-decoration: none; font-size: 13.5px; font-weight: bold; }
+    .upload-zone { background: #ffffff; border: 2px dashed #2563eb; border-radius: 10px; padding: 30px; text-align: center; cursor: pointer; margin-bottom: 20px; transition: 0.2s; }
+    .upload-zone:hover { background: #eff6ff; }
+    .controls { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    input[type="text"], select { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; flex: 1; }
+    .file-list { background: #ffffff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+    th { background: #f8fafc; color: #475569; }
+    button { padding: 6px 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 12.5px; }
+    .btn-dl { background: #2563eb; color: #fff; margin-right: 5px; }
+    .btn-del { background: #dc2626; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <h1>☁️ CloudVault Browser Storage</h1>
+      <a href="../index.html" class="back-link">← Back to Portfolio</a>
+    </div>
+
+    <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+      <h3>📁 Click Here to Upload Files</h3>
+      <p style="color:#64748b; font-size:13.5px; margin-top:5px;">Supports PDFs, Images, Word Docs, and Code files (Saved in Browser IndexedDB)</p>
+      <input type="file" id="fileInput" multiple hidden onchange="handleFiles(this.files)">
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchBox" placeholder="Search files by name..." oninput="renderFiles()">
+      <select id="typeFilter" onchange="renderFiles()">
+        <option value="all">All File Types</option>
+        <option value="image">Images</option>
+        <option value="pdf">PDF Documents</option>
+        <option value="other">Other / Code</option>
+      </select>
+    </div>
+
+    <div class="file-list">
+      <table>
+        <thead>
+          <tr>
+            <th>File Name</th>
+            <th>Size</th>
+            <th>Date Added</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="fileTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let db;
+    const request = indexedDB.open("CloudVaultDB", 1);
+
+    request.onupgradeneeded = function(e) {
+      db = e.target.result;
+      db.createObjectStore("files", { keyPath: "id", autoIncrement: true });
+    };
+
+    request.onsuccess = function(e) {
+      db = e.target.result;
+      renderFiles();
+    };
+
+    function handleFiles(fileList) {
+      Array.from(fileList).forEach(function(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const tx = db.transaction("files", "readwrite");
+          tx.objectStore("files").add({
+            name: file.name,
+            type: file.type,
+            size: (file.size / 1024).toFixed(1) + " KB",
+            date: new Date().toLocaleDateString(),
+            data: e.target.result
+          });
+          tx.oncomplete = function() { renderFiles(); };
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderFiles() {
+      const search = document.getElementById('searchBox').value.toLowerCase();
+      const filter = document.getElementById('typeFilter').value;
+      const tbody = document.getElementById('fileTable');
+      tbody.innerHTML = '';
+
+      const tx = db.transaction("files", "readonly");
+      tx.objectStore("files").getAll().onsuccess = function(e) {
+        const files = e.target.result.filter(function(f) {
+          const matchName = f.name.toLowerCase().includes(search);
+          if (filter === 'image') return matchName && f.type.startsWith('image/');
+          if (filter === 'pdf') return matchName && f.type === 'application/pdf';
+          if (filter === 'other') return matchName && !f.type.startsWith('image/') && f.type !== 'application/pdf';
+          return matchName;
+        });
+
+        if (files.length === 0) {
+          const emptyRow = tbody.insertRow();
+          const cell = emptyRow.insertCell(0);
+          cell.colSpan = 4;
+          cell.style.textAlign = 'center';
+          cell.style.color = '#64748b';
+          cell.textContent = 'No files stored yet. Click above to upload!';
+          return;
+        }
+
+        files.forEach(function(f) {
+          const row = tbody.insertRow();
+          const c1 = row.insertCell(0);
+          const c2 = row.insertCell(1);
+          const c3 = row.insertCell(2);
+          const c4 = row.insertCell(3);
+
+          c1.textContent = f.name;
+          c1.style.fontWeight = 'bold';
+          c2.textContent = f.size;
+          c3.textContent = f.date;
+
+          const dlBtn = document.createElement('button');
+          dlBtn.className = 'btn-dl';
+          dlBtn.textContent = 'Download';
+          dlBtn.onclick = function() { downloadFile(f.id); };
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'btn-del';
+          delBtn.textContent = 'Delete';
+          delBtn.onclick = function() { deleteFile(f.id); };
+
+          c4.appendChild(dlBtn);
+          c4.appendChild(delBtn);
+        });
+      };
+    }
+
+    function downloadFile(id) {
+      const tx = db.transaction("files", "readonly");
+      tx.objectStore("files").get(id).onsuccess = function(e) {
+        const file = e.target.result;
+        const a = document.createElement('a');
+        a.href = file.data;
+        a.download = file.name;
+        a.click();
+      };
+    }
+
+    function deleteFile(id) {
+      const tx = db.transaction("files", "readwrite");
+      tx.objectStore("files").delete(id);
+      tx.oncomplete = function() { renderFiles(); };
+    }
+  </script>
+</body>
+</html>

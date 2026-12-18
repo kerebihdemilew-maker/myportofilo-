@@ -1,0 +1,347 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+  color: #ffffff;
+  padding: 22px 26px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(20, 83, 45, 0.22);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.app-header h1 { font-size: 25px; }
+.app-header p { font-size: 13.5px; opacity: 0.92; }
+
+.lang-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12.5px;
+}
+
+.today-banner {
+  display: inline-block;
+  margin-top: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Navigation Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.tab-btn {
+  flex: 1;
+  min-width: 160px;
+  background: #ffffff;
+  color: #334155;
+  border: 1.5px solid #cbd5e1;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.tab-btn.active {
+  background: #15803d;
+  color: #ffffff;
+  border-color: #15803d;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  font-size: 16px;
+  color: #14532d;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #dcfce7;
+  padding-bottom: 6px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+select, input[type="number"], input[type="date"], input[type="text"] {
+  padding: 9px 10px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+select { flex: 2; min-width: 150px; }
+input[type="number"] { flex: 1; min-width: 75px; }
+input[type="date"] { flex: 1; }
+
+button {
+  padding: 9px 16px;
+  background: #15803d;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover { background: #166534; }
+
+.result-box {
+  background: #f0fdf4;
+  border-left: 4px solid #16a34a;
+  padding: 12px;
+  border-radius: 0 6px 6px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #14532d;
+  margin-bottom: 8px;
+}
+
+.saint-box {
+  background: #fffbeb;
+  border-left: 4px solid #d97706;
+  padding: 10px 12px;
+  border-radius: 0 6px 6px 0;
+  font-size: 13.5px;
+  color: #92400e;
+  font-weight: 600;
+}
+
+/* Age Result Grid */
+.age-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.age-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.age-box strong {
+  display: block;
+  font-size: 20px;
+  color: #15803d;
+}
+
+.age-box span {
+  font-size: 12px;
+  color: #475569;
+  font-weight: 600;
+}
+
+/* Monthly Calendar Grid */
+.cal-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cal-selectors {
+  display: flex;
+  gap: 8px;
+}
+
+.selected-day-bar {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  padding: 10px 14px;
+  border-radius: 0 6px 6px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-bottom: 12px;
+}
+
+.weekdays-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #14532d;
+  margin-bottom: 6px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-cell {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 78px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: 0.15s;
+}
+
+.cal-cell:hover {
+  border-color: #15803d;
+  background: #f0fdf4;
+}
+
+.cal-cell.today-cell {
+  background: #dcfce7;
+  border: 2px solid #15803d;
+}
+
+.cal-cell.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.cell-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.eth-num {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.greg-num {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.cell-saint {
+  font-size: 10.5px;
+  color: #15803d;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 4px;
+}
+
+/* Saints Grid & Tables */
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.section-top h3 { border: none; margin: 0; padding: 0; }
+.year-picker { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; }
+#saintSearch { width: 300px; max-width: 100%; }
+
+.saints-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.saint-tile {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.saint-num {
+  display: inline-block;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-bottom: 5px;
+}
+
+.saint-am { font-size: 13.5px; font-weight: 700; }
+.saint-en { font-size: 12px; color: #475569; margin-top: 2px; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 13.5px; }
+th { background: #f8fafc; color: #14532d; font-weight: 700; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #dcfce7;
+  color: #166534;
+}

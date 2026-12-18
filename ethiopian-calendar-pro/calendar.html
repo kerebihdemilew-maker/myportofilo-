@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethiopian Calendar Pro — Converter, Movable Feasts & Saints</title>
+  <link rel="stylesheet" href="calendar.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="header-top">
+        <h1>🇪🇹 Ethiopian Calendar Pro</h1>
+        <button type="button" class="lang-btn" id="langToggle" onclick="toggleLanguage()">አማርኛ / English</button>
+      </div>
+      <p id="subtitleText">Date Converter, Monthly Calendar, Saints' Days, Movable Feasts & Age Calculator</p>
+      <div class="today-banner" id="todayBanner">Loading today's date...</div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('tabConverter', this)">🔄 Converter & Age</button>
+      <button class="tab-btn" onclick="openTab('tabMonthView', this)">📅 Monthly Grid</button>
+      <button class="tab-btn" onclick="openTab('tabFeasts', this)">✝️ Movable Feasts & Fasting</button>
+      <button class="tab-btn" onclick="openTab('tabSaints', this)">📖 Saints (1–30)</button>
+    </div>
+
+    <!-- TAB 1: CONVERTER & AGE CALCULATOR -->
+    <div id="tabConverter" class="tab-content active">
+      <div class="grid-2">
+        <!-- Ethiopian to Gregorian -->
+        <div class="card">
+          <h3>1. Ethiopian ➔ Gregorian</h3>
+          <div class="input-row">
+            <select id="ethMonth" onchange="convertEthToGreg()"></select>
+            <input type="number" id="ethDay" min="1" max="30" value="1" oninput="convertEthToGreg()">
+            <input type="number" id="ethYear" min="1900" max="2200" value="2019" oninput="convertEthToGreg()">
+          </div>
+          <div class="result-box" id="gregResult"></div>
+          <div class="saint-box" id="saintResult"></div>
+        </div>
+
+        <!-- Gregorian to Ethiopian -->
+        <div class="card">
+          <h3>2. Gregorian ➔ Ethiopian</h3>
+          <div class="input-row">
+            <input type="date" id="gregInput" onchange="convertGregToEth()">
+            <button type="button" onclick="setToday()">Today</button>
+          </div>
+          <div class="result-box" id="ethResult"></div>
+          <div class="saint-box" id="gregSaintResult"></div>
+        </div>
+      </div>
+
+      <!-- Exact Age & Birthday Countdown -->
+      <div class="card">
+        <h3>3. Exact Age & Next Birthday Calculator (በኢትዮጵያ አቆጣጠር ዕድሜ ማስያ)</h3>
+        <div class="input-row">
+          <select id="birthMonth"></select>
+          <input type="number" id="birthDay" min="1" max="30" value="1" placeholder="Day">
+          <input type="number" id="birthYear" min="1920" max="2025" value="1995" placeholder="Year (E.C.)">
+          <button type="button" onclick="calculateAge()">Calculate Age</button>
+        </div>
+        <div class="age-grid" id="ageResult"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE MONTHLY CALENDAR GRID -->
+    <div id="tabMonthView" class="tab-content">
+      <div class="card">
+        <div class="cal-controls">
+          <button type="button" onclick="changeCalMonth(-1)">◀ Prev</button>
+          <div class="cal-selectors">
+            <select id="calMonthSelect" onchange="renderMonthGrid()"></select>
+            <input type="number" id="calYearInput" min="1900" max="2200" onchange="renderMonthGrid()">
+          </div>
+          <button type="button" onclick="changeCalMonth(1)">Next ▶</button>
+        </div>
+        <div class="selected-day-bar" id="selectedDayInfo">Click any day on the calendar to view its Gregorian match and Saint commemoration.</div>
+        <div class="weekdays-row">
+          <div>እሑድ (Sun)</div>
+          <div>ሰኞ (Mon)</div>
+          <div>ማክሰኞ (Tue)</div>
+          <div>ረቡዕ (Wed)</div>
+          <div>ሐሙስ (Thu)</div>
+          <div>ዓርብ (Fri)</div>
+          <div>ቅዳሜ (Sat)</div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: MOVABLE FEASTS & ANNUAL HOLIDAYS -->
+    <div id="tabFeasts" class="tab-content">
+      <div class="card">
+        <div class="section-top">
+          <h3>Movable Feasts & Fasting Dates (የሚንቀሳቀሱ በዓላትና አጽዋማት)</h3>
+          <div class="year-picker">
+            <label>Ethiopian Year (ዓ.ም):</label>
+            <input type="number" id="feastYearInput" min="1900" max="2200" value="2019" oninput="renderMovableFeasts()">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feast / Fast</th>
+                <th>Amharic Name</th>
+                <th>Ethiopian Date</th>
+                <th>Gregorian Date</th>
+              </tr>
+            </thead>
+            <tbody id="movableTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Fixed Annual Ethiopian Festivals (ቋሚ ዓመታዊ በዓላት)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ethiopian Date</th>
+                <th>Festival / Holiday</th>
+                <th>Amharic</th>
+                <th>Category</th>
+              </tr>
+            </thead>
+            <tbody id="festivalTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: MONTHLY SAINTS' DAYS (1 - 30) -->
+    <div id="tabSaints" class="tab-content">
+      <div class="card">
+        <div class="section-top">
+          <h3>Monthly Saints' Days (የወር በዓላት 1–30)</h3>
+          <input type="text" id="saintSearch" placeholder="Search saint (e.g., Mikael, Gabriel, Mariam, 21)..." oninput="renderSaintsGrid()">
+        </div>
+        <div class="saints-grid" id="saintsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="calendar.js"></script>
+</body>
+</html>

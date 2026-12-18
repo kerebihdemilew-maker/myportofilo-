@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equb (እቁብ) Group Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Equb (እቁብ) Manager</h1>
+    <p class="subtitle">Track monthly contributions & pick winners fairly</p>
+
+    <!-- Equb Settings -->
+    <div class="card">
+      <h3>1. Equb Settings</h3>
+      <div class="row">
+        <input type="number" id="amountInput" placeholder="Monthly Amount (ETB)" value="3000">
+        <input type="number" id="monthsInput" placeholder="Duration (Months)" value="5">
+        <button onclick="saveSettings()">Set Rules</button>
+      </div>
+      <p id="poolInfo" class="highlight">Total Monthly Pool: 0 ETB</p>
+    </div>
+
+    <!-- Add Members -->
+    <div class="card">
+      <h3>2. Add Member</h3>
+      <div class="row">
+        <input type="text" id="memberName" placeholder="Enter member full name">
+        <button onclick="addMember()">+ Add Member</button>
+      </div>
+    </div>
+
+    <!-- Draw Winner -->
+    <div class="card winner-box">
+      <h3>3. Monthly Winner Draw</h3>
+      <button class="draw-btn" onclick="pickWinner()">🎲 Pick Random Winner</button>
+      <p id="winnerDisplay">No winner drawn yet.</p>
+    </div>
+
+    <!-- Members List -->
+    <div class="card">
+      <h3>4. Members & Payment Status</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Paid This Month?</th>
+            <th>Won Before?</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="memberTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
